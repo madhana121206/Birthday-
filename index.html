@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Harini 🎂</title>
+  <style>
+    body {
+      text-align: center;
+      background: linear-gradient(to right, pink, lightblue);
+      font-family: Arial;
+      overflow: hidden;
+    }
+    h1 {
+      color: white;
+      margin-top: 50px;
+    }
+    img {
+      width: 250px;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      background: red;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="msg"></h1>
+
+<img id="slide" src="IMG-20251023-WA0013.jpg">
+
+<br><br>
+
+<button onclick="startSurprise()">💖 Click pannaa Harini-ku surprise 🎁</button>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// 💖 Typing Effect
+let text = "Happy Birthday Harini 💖 Nee enakku romba special 🥺✨ Always happy ah iru 💕 Love you lots!";
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("msg").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 50);
+  }
+}
+typeEffect();
+
+// 📸 Slideshow (YOUR IMAGE NAMES)
+let images = [
+"IMG-20251023-WA0013.jpg",
+"IMG-20251023-WA0019.jpg",
+"IMG-20251023-WA0021.jpg",
+"IMG-20251024-WA0002.jpg"
+];
+
+let index = 0;
+
+function startSlideshow() {
+  setInterval(() => {
+    index = (index + 1) % images.length;
+    document.getElementById("slide").src = images[index];
+  }, 2000);
+}
+
+// 🎉 Surprise (NO SONG)
+function startSurprise() {
+  startSlideshow();
+
+  confetti({
+    particleCount: 200,
+    spread: 80,
+    origin: { y: 0.6 }
+  });
+}
+</script>
+
+</body>
+</html>
